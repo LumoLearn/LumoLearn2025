@@ -7,7 +7,9 @@ services:
       POSTGRES_USER: lumolearn
       POSTGRES_PASSWORD: dev_pass
     ports:
-      - "5432:5432"
+      # Host port can be overridden in a root .env file (e.g. POSTGRES_PORT=5433)
+      # if a local PostgreSQL already uses 5432. Default stays 5432.
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
